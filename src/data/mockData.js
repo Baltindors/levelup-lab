@@ -553,13 +553,12 @@ export const mockData = {
           ],
         },
         {
-          id: 'earth-systems',
-          name: 'Science - Earth Systems',
-          missionTitle: 'Earth Systems & Cycles Master Scroll',
+          id: 'science-grade-6',
+          name: 'Science Master Scrolls',
+          missionTitle: 'Science Master Scrolls',
           difficulty: 'A-Rank Mission',
           status: 'Scroll Unlocked',
-          description:
-            'Master the Water Cycle, Rock Cycle, Atmosphere, Earth Layers, and Heat Transfer with interactive models and a 2-streak mastery trial.',
+          description: 'Master Earth Systems, Plate Tectonics, and more.',
           exercises: [
             {
               id: 'earth-systems-mastery',
@@ -568,6 +567,14 @@ export const mockData = {
               badge: 'EARTH-SYSTEMS',
               description:
                 'Master the Water Cycle, Rock Cycle, Atmosphere, Earth Layers, and Heat Transfer with interactive models and a 2-streak mastery trial.',
+            },
+            {
+              id: 'science-plate-tectonics',
+              title: 'Continental Drift & Plate Tectonics',
+              exerciseType: 'science-plate-tectonics',
+              badge: 'A-RANK MISSION',
+              description:
+                "Master Wegener's theory, mantle convection, and sea-floor spreading in the Dojo, then prove mastery in a 2-streak chakra trial.",
             },
           ],
         },

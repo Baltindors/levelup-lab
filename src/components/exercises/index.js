@@ -49,6 +49,9 @@ export const exerciseRegistry = {
   'science-earth-systems': defineAsyncComponent(() =>
     import('./science/EarthSystemsMission.vue'),
   ),
+  'science-plate-tectonics': defineAsyncComponent(() =>
+    import('./science/TectonicsMission.vue'),
+  ),
 }
 
 export function resolveExerciseComponent(exerciseType) {

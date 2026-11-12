@@ -1,6 +1,6 @@
 import { computed, ref, unref } from 'vue'
 
-const STORAGE_KEY = 'shinobi_science_mastery_earth_systems_v1'
+const DEFAULT_STORAGE_KEY = 'shinobi_science_mastery_earth_systems_v1'
 const POOL_SIZE = 25
 const MASTERY_STREAK = 2
 
@@ -51,9 +51,9 @@ function defaultRecord() {
   return { correctStreak: 0, attempts: 0, mastered: false }
 }
 
-function loadMasteryMap() {
+function loadMasteryMap(storageKey) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(storageKey)
     if (!raw) return {}
     const parsed = JSON.parse(raw)
     return parsed && typeof parsed === 'object' ? parsed : {}
@@ -62,28 +62,30 @@ function loadMasteryMap() {
   }
 }
 
-function persistMasteryMap(map) {
+function persistMasteryMap(storageKey, map) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(map))
+    localStorage.setItem(storageKey, JSON.stringify(map))
   } catch {
     // Keep working from in-memory state if storage is unavailable.
   }
 }
 
-function clearPersistedMastery() {
+function clearPersistedMastery(storageKey) {
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(storageKey)
   } catch {
     // Ignore storage failures; in-memory reset still applies.
   }
 }
 
 /**
- * 2-correct-streak mastery engine for Earth Systems science drills.
+ * 2-correct-streak mastery engine for science mission drills.
  * @param {import('vue').MaybeRefOrGetter<Array>} questionPool
+ * @param {{ storageKey?: string }} [options]
  */
-export function useScienceMasteryDrill(questionPool) {
-  const masteryById = ref(loadMasteryMap())
+export function useScienceMasteryDrill(questionPool, { storageKey } = {}) {
+  const resolvedStorageKey = storageKey || DEFAULT_STORAGE_KEY
+  const masteryById = ref(loadMasteryMap(resolvedStorageKey))
   const currentRoundQuestions = ref([])
   const currentCardIndex = ref(0)
   const isRoundComplete = ref(false)
@@ -180,7 +182,7 @@ export function useScienceMasteryDrill(questionPool) {
       ...masteryById.value,
       [questionId]: record,
     }
-    persistMasteryMap(masteryById.value)
+    persistMasteryMap(resolvedStorageKey, masteryById.value)
 
     return {
       isCorrect,
@@ -206,7 +208,7 @@ export function useScienceMasteryDrill(questionPool) {
 
   function resetProgress() {
     masteryById.value = {}
-    clearPersistedMastery()
+    clearPersistedMastery(resolvedStorageKey)
     currentRoundQuestions.value = []
     currentCardIndex.value = 0
     isRoundComplete.value = false

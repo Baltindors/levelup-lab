@@ -22,6 +22,7 @@ export const SCORE_EXERCISE_TYPES = [
   'math-trig-double-half',
   'math-trig-equations',
   'science-earth-systems',
+  'science-plate-tectonics',
   'trig-grapher',
 ]
 

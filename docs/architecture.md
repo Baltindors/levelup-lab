@@ -69,7 +69,7 @@ Mock data lives in `src/data/mockData.js` and follows this shape:
         { id: 'math-exam-100526', /* Scroll 2: three math exam modules */ },
         { id: 'linear-equations', /* Scroll 3: three linear-equation modules */ },
         { id: 'math-exam-topic-3', /* Scroll 4: five Topic 3 exam modules */ },
-        { id: 'earth-systems', /* science-earth-systems */ },
+        { id: 'science-grade-6', /* science-earth-systems, science-plate-tectonics */ },
       ],
     },
     {
@@ -118,6 +118,7 @@ Views resolve entities by route params (`gradeId`, `subjectId`, `exerciseId`) ag
 | `math-topic3-solution-types` | `math/Topic3SolutionTypesModule.vue` |
 | `math-topic3-inequalities` | `math/Topic3InequalitiesModule.vue` |
 | `science-earth-systems` | `science/EarthSystemsMission.vue` (async) |
+| `science-plate-tectonics` | `science/TectonicsMission.vue` (async) |
 | anything else (e.g. `graph-interactive`) | `ExerciseFallback.vue` |
 
 `trig-grapher` uses [`src/utils/trigSolver.js`](../src/utils/trigSolver.js) to parse `y = A f(B(x-C))+D`, compute period/phase/key points, and plot multi-segment SVG paths that break at asymptotes. The parser accepts fractional/parenthesized coefficients (e.g. `(1/2)csc(x)`, `-3/2tan(x)`), bare signs (`-sin(x)`), `x/k` arguments, and fractional midlines (`+1/2`). Formulas render with KaTeX. It is the first module built on the **Standard Math Module Pattern** below.
@@ -140,11 +141,11 @@ Views resolve entities by route params (`gradeId`, `subjectId`, `exerciseId`) ag
 
 `math-mixed-numbers` is the Rank B mixed-numbers mission on the same `fractions-decimals` subject. [`src/utils/mixedNumberGenerator.js`](../src/utils/mixedNumberGenerator.js) (`generateMixedNumberDrillPool`) deals 5 cards each for `convert`, `add-regroup`, `sub-borrow`, and `mult-div` (20 candidates). The 10-card drill is stratified by `topic`. Cards use `correctAnswer` with `$...$` choice labels so the shared multiple-choice question and breakdown components grade them. Refreshing the page deals a new set. The finished drill emits `{ correct, score, total, passed }`. A seal at ≥70% stores the letter rank and awards +25 academy XP once, the same path as the Rank C trial. The subject meter counts both exercises (`Y/2 TRIALS SEALED`).
 
-`science-earth-systems` is the Earth Systems mission. It does **not** use `MathModuleShell` or `useMathDrill`. See **Science module pattern** below.
+`science-earth-systems` is the Earth Systems mission. `science-plate-tectonics` is the Continental Drift & Plate Tectonics mission. Neither uses `MathModuleShell` or `useMathDrill`. See **Science module pattern** below.
 
 `spelling-jutsu` and `custom-spelling` are the language modules. See **Language module pattern** below.
 
-Components emit `answered`. Score-based trials (Scroll 2, fractions, Earth Systems, and college trig) include numeric `{ score, total }` plus `{ correct, passed }`. `ExerciseView` calls `recordExerciseScore` for every payload that has those numbers, on every subject. Spelling emits `{ correct: true }` only, so it is not graded here. The view keeps the exercise mounted and shows a completion banner below with **Try Again** (on incorrect), **Next Exercise**, and **Back to Subject**. A first shinobi seal also shows **Trial sealed • +25 XP**. College completions do not.
+Components emit `answered`. Score-based trials (Scroll 2, fractions, science missions, and college trig) include numeric `{ score, total }` plus `{ correct, passed }`. `ExerciseView` calls `recordExerciseScore` for every payload that has those numbers, on every subject. Spelling emits `{ correct: true }` only, so it is not graded here. The view keeps the exercise mounted and shows a completion banner below with **Try Again** (on incorrect), **Next Exercise**, and **Back to Subject**. A first shinobi seal also shows **Trial sealed • +25 XP**. College completions do not.
 
 ## Client Storage
 
@@ -159,6 +160,7 @@ The app stays zero-backend. User-authored and progress state live in browser `lo
 | `levelup_exercise_progress_v1` | Universal score store, keyed by `exerciseId`: `{ bestScore, total, percent, gradeRank, completed, attempts, xpAwarded }` |
 | `levelup_math_exam_100526_progress` | Legacy Scroll 2 store. Read once into `levelup_exercise_progress_v1` when the new key is absent, then left in place. Boolean `true` becomes Rank B (7/10). |
 | `shinobi_science_mastery_earth_systems_v1` | Earth Systems per-question `{ correctStreak, attempts, mastered }` |
+| `shinobi_science_mastery_tectonics_v1` | Plate Tectonics per-question `{ correctStreak, attempts, mastered }` |
 
 Full progress reset also deletes any leftover keys prefixed `shinobi_mastery_` or `shinobi_trial_`. Nothing in the current modules writes those prefixes.
 
@@ -243,8 +245,8 @@ Modules must wrap `MathModuleShell` and provide:
 
 ### Mandatory UI rules
 
-- **Strict 1-Level Navigation** — The only allowed full-width tab switcher is the top-level Phase bar (math Explore vs Trial, Earth Systems Dojo Sandbox vs trial, or Spelling Study / Seal Matching / Blindfold). Do **not** nest secondary full-width tab bars inside the sandbox explorer.
-- **Single-Scroll Sandbox Canvas** — All learning subtopics, tools, and examples for a module must live on one vertically scrollable page. Users scroll down for further examples; they never tab away within Explore. Earth Systems stacks its five explorers this way.
+- **Strict 1-Level Navigation** — The only allowed full-width tab switcher is the top-level Phase bar (math Explore vs Trial, science Dojo Sandbox vs trial, or Spelling Study / Seal Matching / Blindfold). Do **not** nest secondary full-width tab bars inside the sandbox explorer.
+- **Single-Scroll Sandbox Canvas** — All learning subtopics, tools, and examples for a module must live on one vertically scrollable page. Users scroll down for further examples; they never tab away within Explore. Science missions stack explorers this way.
 - **KaTeX overflow** — Live Equality / Live Result / numbered step cards wrap formulas in `overflow-x-auto max-w-full py-1` so long expressions scroll inside the card on ~375px viewports instead of widening the page.
 
 #### Control taxonomy (required)
@@ -253,7 +255,7 @@ Shinobi-grade explorers (math, science, and the spelling phase bar) must use the
 
 | Role | Classes / component | Use for | Look |
 |------|---------------------|---------|------|
-| **Phase Tab** | `.math-phase-tabs` + `.math-phase-tabs__btn` | Explore vs Practice (math shell and Earth Systems); Spelling phases | Full-width grid track; active = solid primary |
+| **Phase Tab** | `.math-phase-tabs` + `.math-phase-tabs__btn` | Explore vs Practice (math shell and science missions); Spelling phases | Full-width grid track; active = solid primary |
 | **Segmented Tool Mode** | `MathSegmentedControl` (`.math-segment`) | Laws, Distribute/Factor, ×÷+−, ±GCF | Inline rounded track; active = solid primary |
 | **Preset Chip** | `MathPresetChip` (`.math-chip`) | Load example inputs | Loose chip row; active = solid primary; inactive = slate border — **never amber** |
 | **Action Button** | `.math-btn` / `--primary` / `--ghost` | Submit, Next, Start Drill | Large CTA (`min-h-11`) |
@@ -272,25 +274,27 @@ Amber/emerald pills remain reserved for Scroll Master callouts and status badges
 
 ## Science module pattern
 
-Earth Systems (`science-earth-systems`, subject `earth-systems`) is the science pattern. New science missions follow this shape unless this section is updated first.
+Earth Systems (`science-earth-systems`) established the science pattern. Plate Tectonics (`science-plate-tectonics`) follows the same shape. Both missions live under subject `science-grade-6` (`Science Master Scrolls`). New science missions reuse this pattern and append exercises to that subject unless this section is updated first.
 
 ### Core pieces
 
-| Piece | Path |
-|-------|------|
-| Mission shell | [`src/components/exercises/science/EarthSystemsMission.vue`](../src/components/exercises/science/EarthSystemsMission.vue) |
-| Mastery engine | [`src/composables/useScienceMasteryDrill.js`](../src/composables/useScienceMasteryDrill.js) |
-| Question pool | [`src/data/scienceEarthSystemsPool.js`](../src/data/scienceEarthSystemsPool.js) (25 multiple-choice items) |
+| Piece | Earth Systems | Plate Tectonics |
+|-------|---------------|-----------------|
+| Mission shell | [`EarthSystemsMission.vue`](../src/components/exercises/science/EarthSystemsMission.vue) | [`TectonicsMission.vue`](../src/components/exercises/science/TectonicsMission.vue) |
+| Mastery engine | [`useScienceMasteryDrill.js`](../src/composables/useScienceMasteryDrill.js) (pass `{ storageKey }` per mission; default is Earth Systems) | same composable with `shinobi_science_mastery_tectonics_v1` |
+| Question pool | [`scienceEarthSystemsPool.js`](../src/data/scienceEarthSystemsPool.js) (25 MC) | [`scienceTectonicsPool.js`](../src/data/scienceTectonicsPool.js) (25 MC) |
 
-Explorers stacked on the sandbox page: Water Cycle, Rock Cycle, Atmosphere, Earth's Layers, Energy & Heat Transfer. One component per topic, one vertical page, no inner tab bar.
+**Earth Systems explorers** (stacked, no inner tab bar): Water Cycle, Rock Cycle, Atmosphere, Earth's Layers, Energy & Heat Transfer.
+
+**Plate Tectonics explorers** (stacked, no inner tab bar): Wegener's Evidence Board, The Convection Engine, Sea Floor Spreading Visualizer.
 
 ### Rules
 
 - Two phases only, using `.math-phase-tabs`: **Dojo Sandbox** and the trial. Leaving an in-progress round asks for confirmation. Mastery already saved is kept; the round ends.
 - A question is mastered only after **2 correct answers in a row**. A miss resets `correctStreak` to 0 and clears `mastered`.
 - Each round draws up to **10 unmastered** questions, stratified by `topic`, and locks that snapshot so a card is not removed mid-round when it becomes mastered.
-- The mission is complete when every pool question is mastered. Only then does it emit `{ correct: true, score: 25, total: 25, passed: true }`, which records Rank S and, on the shinobi theme, +25 XP once. Until that emit, the subject card stays `NOT ATTEMPTED`. Do not grade individual rounds; this is a 2-streak mastery engine, not a fixed-card quiz. The in-mission streak stays in `shinobi_science_mastery_earth_systems_v1`.
-- Persist mastery under a dedicated `localStorage` key (`shinobi_science_mastery_earth_systems_v1` for this mission). Add the key to the storage table when a new science mission gets its own store.
+- The mission is complete when every pool question is mastered. Only then does it emit `{ correct: true, score: 25, total: 25, passed: true }`, which records Rank S and, on the shinobi theme, +25 XP once under subject `science-grade-6`. Until that emit, that exercise stays unsealed. Do not grade individual rounds; this is a 2-streak mastery engine, not a fixed-card quiz. The Science Master Scrolls subject meter counts sealed science trials (`Y/Z TRIALS SEALED`).
+- Persist mastery under a dedicated `localStorage` key per mission: `shinobi_science_mastery_earth_systems_v1` or `shinobi_science_mastery_tectonics_v1`. Add the key to the storage table when a new science mission gets its own store.
 - Pool items need `id`, `topic`, `question`, `options` (`{ id, label }`), `correctOptionId`, and `explanation`. `hint` and `topicLabel` are used by the review UI.
 
 ## Language module pattern
