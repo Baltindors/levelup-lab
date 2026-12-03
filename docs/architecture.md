@@ -69,6 +69,7 @@ Mock data lives in `src/data/mockData.js` and follows this shape:
         { id: 'math-exam-100526', /* Scroll 2: three math exam modules */ },
         { id: 'linear-equations', /* Scroll 3: three linear-equation modules */ },
         { id: 'math-exam-topic-3', /* Scroll 4: five Topic 3 exam modules */ },
+        { id: 'slope-intercept', /* Scroll 5: four slope-intercept / linear graphing modules */ },
         { id: 'science-grade-6', /* science-earth-systems, science-plate-tectonics */ },
       ],
     },
@@ -117,6 +118,10 @@ Views resolve entities by route params (`gradeId`, `subjectId`, `exerciseId`) ag
 | `math-topic3-multistep` | `math/Topic3MultistepModule.vue` |
 | `math-topic3-solution-types` | `math/Topic3SolutionTypesModule.vue` |
 | `math-topic3-inequalities` | `math/Topic3InequalitiesModule.vue` |
+| `math-slope-coords` | `math/SlopeCoordsModule.vue` |
+| `math-slope-find-m` | `math/SlopeFindMModule.vue` |
+| `math-slope-graph-ymb` | `math/SlopeGraphYmbModule.vue` |
+| `math-slope-write-ymb` | `math/SlopeWriteYmbModule.vue` |
 | `science-earth-systems` | `science/EarthSystemsMission.vue` (async) |
 | `science-plate-tectonics` | `science/TectonicsMission.vue` (async) |
 | anything else (e.g. `graph-interactive`) | `ExerciseFallback.vue` |
@@ -136,6 +141,8 @@ Views resolve entities by route params (`gradeId`, `subjectId`, `exerciseId`) ag
 `math-linear-eq-like-terms`, `math-linear-eq-distributive`, and `math-linear-eq-fractions` are the 6th Grade Scroll 3 mission (`linear-equations`). Each wraps `MathModuleShell`, uses `useMathDrill` with `stratifyBy: 'topic'`, and draws a 10-card trial from a 15-card static pool (3 topics × 5) in [`src/data/linearEquationsPools.js`](../src/data/linearEquationsPools.js). A seal at ≥70% stores the letter rank and awards +25 academy XP once. The subject meter counts all three trials (`Y/3 TRIALS SEALED`).
 
 `math-topic3-like-terms`, `math-topic3-both-sides`, `math-topic3-multistep`, `math-topic3-solution-types`, and `math-topic3-inequalities` are the 6th Grade Scroll 4 Topic 3 exam mission (`math-exam-topic-3`). Each wraps `MathModuleShell`, uses `useMathDrill` with `stratifyBy: 'topic'`, and draws a 10-card trial from a 15-card static pool (3 topics × 5) in [`src/data/topic3ExamPools.js`](../src/data/topic3ExamPools.js). A seal at ≥70% stores the letter rank and awards +25 academy XP once. The subject meter counts all five trials (`Y/5 TRIALS SEALED`).
+
+`math-slope-coords`, `math-slope-find-m`, `math-slope-graph-ymb`, and `math-slope-write-ymb` are the 6th Grade Scroll 5 mission (`slope-intercept`). Each wraps `MathModuleShell`, uses `useMathDrill` with `stratifyBy: 'topic'`, and draws a 10-card interactive (non-MC) trial from a 15-card static pool in [`src/data/slopeInterceptPools.js`](../src/data/slopeInterceptPools.js). Grading goes through [`src/utils/slopeInterceptGrade.js`](../src/utils/slopeInterceptGrade.js) (plot multisets, equivalent slopes, any two on-line points for `graph-line`). The shared plane is [`src/components/exercises/common/CoordinatePlane.vue`](../src/components/exercises/common/CoordinatePlane.vue) (default ±6 grid, snap-to-grid touch, `plot-max-2` for graphing). A seal at ≥70% stores the letter rank and awards +25 academy XP once. The subject meter counts all four trials (`Y/4 TRIALS SEALED`).
 
 `math-fractions-basics` is the Rank C fractions mission. Its 20-card pool is generated once per visit by [`src/utils/fractionGenerator.js`](../src/utils/fractionGenerator.js) (`generateFractionDrillPool`), then a 10-card drill is stratified by `topic` (`add`, `subtract`, `multiply`, `divide`). The same array stays mounted so Retry Missed Only keeps those question ids. Refreshing the page deals a new set. The finished drill emits `{ correct, score, total, passed }` and is graded like any other score-based trial.
 
@@ -230,6 +237,10 @@ Modules must wrap `MathModuleShell` and provide:
 | `math-topic3-multistep` | Topic 3 distribute-then-collect explorer + MC drill |
 | `math-topic3-solution-types` | Topic 3 one/none/infinite classifier + MC drill |
 | `math-topic3-inequalities` | Topic 3 two-step inequalities explorer + MC drill |
+| `math-slope-coords` | Coordinate plane + Input→Output→Line bridge + interactive plot drill |
+| `math-slope-find-m` | Rise/run slope sandbox + interactive slope drill |
+| `math-slope-graph-ymb` | $y=mx+b$ tilt/shift/recipe sandbox + graph-line drill |
+| `math-slope-write-ymb` | Read $m$/$b$ from graph sandbox + write-equation drill |
 | `math-fractions-basics` | Rank C four-operation fractions explorer + evergreen MC drill |
 | `math-mixed-numbers` | Rank B mixed-number convert, regroup, borrow, and multiply/divide explorer + evergreen MC drill |
 

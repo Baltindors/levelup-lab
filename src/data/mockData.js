@@ -15,6 +15,12 @@ import {
   topic3MultistepPracticePool,
   topic3SolutionTypesPracticePool,
 } from './topic3ExamPools'
+import {
+  slopeCoordsPracticePool,
+  slopeFindMPracticePool,
+  slopeGraphYmbPracticePool,
+  slopeWriteYmbPracticePool,
+} from './slopeInterceptPools'
 import { trigVerifyingPracticePool } from './trigVerifyingPool'
 import { trigSumDiffPracticePool } from './trigSumDiffPool'
 import { trigDoubleHalfPracticePool } from './trigDoubleHalfPool'
@@ -549,6 +555,53 @@ export const mockData = {
               description:
                 'Isolate the variable with inverse operations, flip when multiplying or dividing by a negative, and translate word problems.',
               practicePool: topic3InequalitiesPracticePool,
+            },
+          ],
+        },
+        {
+          id: 'slope-intercept',
+          name: 'Scroll 5: Slope-Intercept & Linear Graphing',
+          missionTitle: 'Scroll 5: Slope-Intercept & Linear Graphing',
+          difficulty: 'A-Rank Mission',
+          status: 'Scroll Unlocked',
+          description:
+            'Master the coordinate plane, slope as rise over run, and graphing or writing y = mx + b.',
+          exercises: [
+            {
+              id: 'slope-coords',
+              title: 'Coordinates & Plotting Dots',
+              exerciseType: 'math-slope-coords',
+              badge: 'COORDINATES',
+              description:
+                'Read and plot ordered pairs, then connect inputs and outputs into a straight line.',
+              practicePool: slopeCoordsPracticePool,
+            },
+            {
+              id: 'slope-find-m',
+              title: 'Finding Slope (m)',
+              exerciseType: 'math-slope-find-m',
+              badge: 'SLOPE m',
+              description:
+                'Measure steepness with rise over run, including positive, negative, zero, and fractional slopes.',
+              practicePool: slopeFindMPracticePool,
+            },
+            {
+              id: 'slope-graph-ymb',
+              title: 'Graphing from y = mx + b',
+              exerciseType: 'math-slope-graph-ymb',
+              badge: 'GRAPH LINE',
+              description:
+                'Plot the y-intercept, step with slope, and draw the line from slope-intercept form.',
+              practicePool: slopeGraphYmbPracticePool,
+            },
+            {
+              id: 'slope-write-ymb',
+              title: 'Writing y = mx + b from a Graph',
+              exerciseType: 'math-slope-write-ymb',
+              badge: 'WRITE EQUATION',
+              description:
+                'Read b from the y-intercept, compute m from two points, and assemble the equation.',
+              practicePool: slopeWriteYmbPracticePool,
             },
           ],
         },

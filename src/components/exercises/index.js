@@ -21,6 +21,10 @@ import Topic3BothSidesModule from './math/Topic3BothSidesModule.vue'
 import Topic3MultistepModule from './math/Topic3MultistepModule.vue'
 import Topic3SolutionTypesModule from './math/Topic3SolutionTypesModule.vue'
 import Topic3InequalitiesModule from './math/Topic3InequalitiesModule.vue'
+import SlopeCoordsModule from './math/SlopeCoordsModule.vue'
+import SlopeFindMModule from './math/SlopeFindMModule.vue'
+import SlopeGraphYmbModule from './math/SlopeGraphYmbModule.vue'
+import SlopeWriteYmbModule from './math/SlopeWriteYmbModule.vue'
 import ExerciseFallback from './ExerciseFallback.vue'
 
 export const exerciseRegistry = {
@@ -46,6 +50,10 @@ export const exerciseRegistry = {
   'math-topic3-multistep': Topic3MultistepModule,
   'math-topic3-solution-types': Topic3SolutionTypesModule,
   'math-topic3-inequalities': Topic3InequalitiesModule,
+  'math-slope-coords': SlopeCoordsModule,
+  'math-slope-find-m': SlopeFindMModule,
+  'math-slope-graph-ymb': SlopeGraphYmbModule,
+  'math-slope-write-ymb': SlopeWriteYmbModule,
   'science-earth-systems': defineAsyncComponent(() =>
     import('./science/EarthSystemsMission.vue'),
   ),
@@ -81,5 +89,9 @@ export {
   Topic3MultistepModule,
   Topic3SolutionTypesModule,
   Topic3InequalitiesModule,
+  SlopeCoordsModule,
+  SlopeFindMModule,
+  SlopeGraphYmbModule,
+  SlopeWriteYmbModule,
   ExerciseFallback,
 }
