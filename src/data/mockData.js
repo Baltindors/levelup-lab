@@ -395,6 +395,118 @@ export const mockData = {
                 },
               ],
             },
+            {
+              id: 'weekly-spelling-121126',
+              title: 'Weekly Spelling Jutsu — 12/11/26',
+              subtitle: 'Unit 6: From Beginning to End',
+              description:
+                'Study the scrolls, match each seal, then spell the word from audio alone.',
+              exerciseType: 'spelling-jutsu',
+              badge: 'SPELLING-JUTSU',
+              roots: [
+                { root: 'init', meaning: 'beginning', origin: 'Latin' },
+                { root: 'fin', meaning: 'end', origin: 'Latin' },
+                { root: 'term', meaning: 'limit, end', origin: 'Latin' },
+              ],
+              words: [
+                {
+                  id: 'initial',
+                  word: 'initial',
+                  pos: 'adj',
+                  definition: 'occurring at the beginning of something',
+                  sentence:
+                    'My initial reaction was to say no, but after thinking about it for a while, I decided to go to the school dance with Mary.',
+                  root: 'init',
+                },
+                {
+                  id: 'initiative',
+                  word: 'initiative',
+                  pos: 'n',
+                  definition:
+                    'the power or opportunity to do something before others do; the energy and desire that is needed to do something',
+                  sentence:
+                    'I took initiative at my new job by starting important tasks before being asked.',
+                  root: 'init',
+                },
+                {
+                  id: 'initiate',
+                  word: 'initiate',
+                  pos: 'v',
+                  definition:
+                    'to cause or start the beginning of something; to formally accept a person as a member of a group or organization usually in a special ceremony',
+                  sentence:
+                    'The detectives will initiate a thorough investigation regarding the vandalism.',
+                  root: 'init',
+                },
+                {
+                  id: 'finale',
+                  word: 'finale',
+                  pos: 'n',
+                  definition:
+                    'the last part of something such as a musical performance, play, etc.',
+                  sentence:
+                    "We were so captivated by the show's finale but also very disappointed that the end was near.",
+                  root: 'fin',
+                },
+                {
+                  id: 'confine',
+                  word: 'confine',
+                  pos: 'v',
+                  definition:
+                    'to keep someone or something within limits; to prevent someone or something from going beyond a particular limit, area, etc.',
+                  sentence:
+                    'The teacher asked us to confine our essays to four pages or less.',
+                  root: 'fin',
+                },
+                {
+                  id: 'finite',
+                  word: 'finite',
+                  pos: 'adj',
+                  definition: 'having limits or a limited number and/or amount',
+                  sentence:
+                    "Once we use up the earth's finite supply of fossil fuels, they will be gone forever.",
+                  root: 'fin',
+                },
+                {
+                  id: 'infinitesimal',
+                  word: 'infinitesimal',
+                  pos: 'adj',
+                  definition: 'extremely small',
+                  sentence:
+                    'Even though the virus that causes the flu is infinitesimal, it is able to cause tremendous illness in humans.',
+                  root: 'fin',
+                },
+                {
+                  id: 'terminate',
+                  word: 'terminate',
+                  pos: 'v',
+                  definition:
+                    'to cause something to end; to end in a particular way or at a particular place; to take a job away from someone',
+                  sentence:
+                    'If you continue to miss work your supervisor will terminate your job.',
+                  root: 'term',
+                },
+                {
+                  id: 'terminal',
+                  word: 'terminal',
+                  pos: 'adj',
+                  definition: 'causing death eventually; leading finally to death',
+                  sentence:
+                    'If the cancer is terminal then there is no medicine that will save the patient.',
+                  root: 'term',
+                },
+                {
+                  id: 'terminology',
+                  word: 'terminology',
+                  pos: 'n',
+                  definition:
+                    'the special words or phrases that are used in a particular field',
+                  sentence:
+                    "I couldn't understand the doctors when they used medical terminology.",
+                  root: 'term',
+                },
+              ],
+            },
           ],
         },
         {
